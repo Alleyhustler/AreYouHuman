@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AreYouHuman</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('background.png');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.03;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 90%;
+            margin: 0 auto;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 1.5rem;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+                        border-radius: 50%;
+
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 0.15rem;
+            margin-bottom: 0.5rem;
+            color: #222;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            color: #666;
+            letter-spacing: 0.05rem;
+            text-align: center;
+        }
+
+        .twitter-link {
+            color: #555;
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .twitter-link:hover {
+            color: #1DA1F2;
+        }
+
+        .status-bar {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+        .points {
+            color: #555;
+        }
+
+        .verification-container {
+            width: 100%;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-top: 1rem;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+            transition: opacity 0.5s ease;
+        }
+
+        .verification-message {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: #444;
+            font-weight: 400;
+        }
+
+        .captcha-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .captcha-title {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .captcha-description {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 1rem;
+        }
+
+        .captcha-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .distorted-text {
+            font-size: 1.8rem;
+            letter-spacing: 0.3rem;
+            text-align: center;
+            padding: 1rem;
+            background: rgba(240, 240, 240, 0.7);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            color: #333;
+            font-weight: 400;
+            transform: skew(-2deg, 1deg);
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.05);
+            border-radius: 4px;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+        }
+
+        .image-option {
+            aspect-ratio: 1;
+            background: #f0f0f0;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            border-radius: 4px;
+            color: #555;
+        }
+
+        .image-option:hover {
+            border-color: rgba(0, 0, 0, 0.2);
+            background: #e8e8e8;
+        }
+
+        .image-option.selected {
+            border-color: #4a90e2;
+            background: #e3efff;
+            color: #4a90e2;
+        }
+
+        .shape-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 150px;
+            margin: 1rem 0;
+        }
+
+        .shape-pattern {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .shape {
+            width: 50px;
+            height: 50px;
+            background: #f0f0f0;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+        }
+
+        .circle {
+            border-radius: 50%;
+        }
+
+        .triangle {
+            width: 0;
+            height: 0;
+            background: transparent;
+            border-left: 25px solid transparent;
+            border-right: 25px solid transparent;
+            border-bottom: 50px solid #f0f0f0;
+            border-top: none;
+        }
+
+        .shape-options {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .shape-option {
+            width: 40px;
+            height: 40px;
+            background: #f0f0f0;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .input-field {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 0.8rem 1rem;
+            color: #333;
+            font-size: 1rem;
+            width: 100%;
+            margin-top: 0.5rem;
+            border-radius: 4px;
+            transition: border 0.3s;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #4a90e2;
+        }
+
+        .submit-btn {
+            background: #f0f0f0;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            color: #555;
+            padding: 0.8rem 2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            margin-top: 1rem;
+            width: 100%;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .submit-btn:hover {
+            background: #e8e8e8;
+            border-color: rgba(0, 0, 0, 0.2);
+        }
+
+        .submit-btn:active {
+            background: #e0e0e0;
+        }
+
+        .proof-message {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #888;
+            margin-top: 1rem;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .creation-panel {
+            width: 100%;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-top: 2rem;
+            display: none;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .creation-title {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: #444;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .upload-area {
+            border: 1px dashed rgba(0, 0, 0, 0.2);
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 4px;
+            color: #777;
+        }
+
+        .upload-area:hover {
+            border-color: rgba(0, 0, 0, 0.3);
+            background: rgba(240, 240, 240, 0.5);
+        }
+
+        .prompt-input {
+            margin-bottom: 1.5rem;
+        }
+
+        .level-indicator {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 1.5rem;
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.7; }
+            50% { opacity: 1; }
+            100% { opacity: 0.7; }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 1.5rem;
+                width: 95%;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .verification-container, .creation-panel {
+                padding: 1.5rem;
+            }
+            
+            .status-bar {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background"></div>
+    
+    <div class="container">
+        <div class="status-bar">
+            <div class="points">Points: <span id="points-counter">0</span></div>
+            <div class="level">Level: <span id="level-indicator">1</span></div>
+        </div>
+        
+        <div class="logo">
+            <img src="logo.png" alt="AreYouHuman Logo"> 
+        </div>
+        <h1>AreYouHuman</h1>
+        <a href="https://x.com/AreYouHumanSOL" class="twitter-link" target="_blank">
+            <i class="fab fa-twitter"></i> @AreYouHumanSOL
+        </a>
+        <div class="subtitle">To verify humanity, create or solve.</div>
+        
+        <div class="verification-container fade-in" id="verification-container">
+            <div class="verification-message" id="verification-message">Verification Required. Level 1 Initiated.</div>
+            
+            <div class="captcha-container" id="captcha-container">
+                <!-- Captcha content will be dynamically inserted here -->
+            </div>
+            
+            <div class="proof-message" id="proof-message">+1 Proof of Humanity</div>
+        </div>
+        
+        <div class="creation-panel" id="creation-panel">
+            <div class="creation-title">Create a Captcha for Others</div>
+            
+            <div class="upload-area" id="upload-area">
+                <i class="fas fa-cloud-upload-alt" style="font-size: 2rem; margin-bottom: 0.5rem;"></i><br>
+                Upload or draw an image
+            </div>
+            
+            <div class="prompt-input">
+                <div class="captcha-title">Challenge Prompt</div>
+                <input type="text" class="input-field" id="prompt-input" placeholder="What do you see?">
+            </div>
+            
+            <button class="submit-btn" id="create-captcha-btn">Save Submission</button>
+            
+            <div class="proof-message" id="creation-confirmation">Captcha uploaded. Others will face your creation.</div>
+        </div>
+        
+        <div class="level-indicator" id="level-text">Processing cognitive variance...</div>
+    </div>
+
+    <script>
+        // State management
+        let currentLevel = 1;
+        let points = 0;
+        let verificationComplete = false;
+        
+        // DOM elements
+        const verificationContainer = document.getElementById('verification-container');
+        const verificationMessage = document.getElementById('verification-message');
+        const captchaContainer = document.getElementById('captcha-container');
+        const proofMessage = document.getElementById('proof-message');
+        const pointsCounter = document.getElementById('points-counter');
+        const levelIndicator = document.getElementById('level-indicator');
+        const levelText = document.getElementById('level-text');
+        const creationPanel = document.getElementById('creation-panel');
+        const creationConfirmation = document.getElementById('creation-confirmation');
+        
+        // Level messages
+        const levelMessages = [
+            "Processing cognitive variance...",
+            "Measuring bias tolerance...",
+            "Level 2 unlocked: The Mirror Test",
+            "Analyzing pattern recognition...",
+            "Assessing semantic comprehension..."
+        ];
+        
+        // Initialize the verification process
+        function initVerification() {
+            generateCaptcha(currentLevel);
+            updateUI();
+        }
+        
+        // Generate captcha based on level
+        function generateCaptcha(level) {
+            captchaContainer.innerHTML = '';
+            
+            if (level === 1) {
+                // Distorted text captcha
+                const distortedText = generateDistortedText();
+                captchaContainer.innerHTML = `
+                    <div class="captcha-title">Identify the distorted text</div>
+                    <div class="captcha-description">Type the text you see below</div>
+                    <div class="captcha-content">
+                        <div class="distorted-text">${distortedText}</div>
+                        <input type="text" class="input-field" id="text-input" placeholder="Enter text">
+                        <button class="submit-btn" id="submit-btn">Verify</button>
+                    </div>
+                `;
+                
+                document.getElementById('submit-btn').addEventListener('click', () => {
+                    const userInput = document.getElementById('text-input').value.trim();
+                    if (userInput.toLowerCase() === distortedText.toLowerCase()) {
+                        handleSuccess();
+                    } else {
+                        handleFailure();
+                    }
+                });
+            } else if (level === 2) {
+                // Image selection captcha
+                captchaContainer.innerHTML = `
+                    <div class="captcha-title">Select all images containing a triangle</div>
+                    <div class="captcha-description">Click on each image that matches the criteria</div>
+                    <div class="captcha-content">
+                        <div class="image-grid">
+                            <div class="image-option" data-shape="circle">○</div>
+                            <div class="image-option" data-shape="triangle">△</div>
+                            <div class="image-option" data-shape="square">□</div>
+                            <div class="image-option" data-shape="triangle">△</div>
+                            <div class="image-option" data-shape="square">□</div>
+                            <div class="image-option" data-shape="circle">○</div>
+                        </div>
+                        <button class="submit-btn" id="submit-btn">Verify</button>
+                    </div>
+                `;
+                
+                const imageOptions = document.querySelectorAll('.image-option');
+                imageOptions.forEach(option => {
+                    option.addEventListener('click', function() {
+                        this.classList.toggle('selected');
+                    });
+                });
+                
+                document.getElementById('submit-btn').addEventListener('click', () => {
+                    const selectedOptions = document.querySelectorAll('.image-option.selected');
+                    let correct = true;
+                    
+                    selectedOptions.forEach(option => {
+                        if (option.getAttribute('data-shape') !== 'triangle') {
+                            correct = false;
+                        }
+                    });
+                    
+                    // Check if all triangles were selected
+                    const allTriangles = document.querySelectorAll('.image-option[data-shape="triangle"]');
+                    allTriangles.forEach(triangle => {
+                        if (!triangle.classList.contains('selected')) {
+                            correct = false;
+                        }
+                    });
+                    
+                    if (correct && selectedOptions.length === 2) {
+                        handleSuccess();
+                    } else {
+                        handleFailure();
+                    }
+                });
+            } else if (level === 3) {
+                // Shape pattern recreation
+                captchaContainer.innerHTML = `
+                    <div class="captcha-title">Recreate the shape pattern</div>
+                    <div class="captcha-description">Click the shapes in the correct order</div>
+                    <div class="captcha-content">
+                        <div class="shape-container">
+                            <div class="shape-pattern">
+                                <div class="shape circle"></div>
+                                <div class="shape triangle"></div>
+                                <div class="shape"></div>
+                            </div>
+                        </div>
+                        <div class="shape-options">
+                            <div class="shape-option circle" data-shape="circle"></div>
+                            <div class="shape-option triangle" data-shape="triangle"></div>
+                            <div class="shape-option" data-shape="square"></div>
+                        </div>
+                        <div class="user-pattern" id="user-pattern" style="display: flex; gap: 1rem; justify-content: center; margin-top: 1rem; min-height: 50px;"></div>
+                        <button class="submit-btn" id="submit-btn">Verify</button>
+                    </div>
+                `;
+                
+                const userPattern = document.getElementById('user-pattern');
+                const shapeOptions = document.querySelectorAll('.shape-option');
+                const correctPattern = ['circle', 'triangle', 'square'];
+                const userSelections = [];
+                
+                shapeOptions.forEach(option => {
+                    option.addEventListener('click', function() {
+                        if (userSelections.length < 3) {
+                            const shape = this.getAttribute('data-shape');
+                            userSelections.push(shape);
+                            
+                            const shapeElement = document.createElement('div');
+                            shapeElement.className = `shape ${shape}`;
+                            if (shape === 'triangle') shapeElement.classList.add('triangle');
+                            userPattern.appendChild(shapeElement);
+                        }
+                    });
+                });
+                
+                document.getElementById('submit-btn').addEventListener('click', () => {
+                    if (JSON.stringify(userSelections) === JSON.stringify(correctPattern)) {
+                        handleSuccess();
+                    } else {
+                        handleFailure();
+                    }
+                });
+            }
+        }
+        
+        // Generate distorted text for captcha
+        function generateDistortedText() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let text = '';
+            for (let i = 0; i < 6; i++) {
+                text += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return text;
+        }
+        
+        // Handle successful captcha completion
+        function handleSuccess() {
+            points++;
+            currentLevel++;
+            updateUI();
+            
+            // Show proof message
+            proofMessage.style.opacity = '1';
+            setTimeout(() => {
+                proofMessage.style.opacity = '0';
+            }, 2000);
+            
+            // Check if verification is complete
+            if (currentLevel > 3) {
+                verificationComplete = true;
+                showCompletionScreen();
+            } else {
+                // Update level text
+                levelText.textContent = levelMessages[currentLevel - 1] || "Advancing to next level...";
+                
+                // Generate next captcha after delay
+                setTimeout(() => {
+                    generateCaptcha(currentLevel);
+                    verificationMessage.textContent = `Level ${currentLevel} Initiated.`;
+                }, 1500);
+            }
+        }
+        
+        // Handle failed captcha
+        function handleFailure() {
+            verificationMessage.textContent = "Reevaluation Required. Try again.";
+            verificationMessage.classList.add('pulse');
+            
+            setTimeout(() => {
+                verificationMessage.classList.remove('pulse');
+                generateCaptcha(currentLevel);
+            }, 2000);
+        }
+        
+        // Show completion screen
+        function showCompletionScreen() {
+            verificationContainer.innerHTML = `
+                <div class="verification-message">HUMANITY VERIFIED</div>
+                <div class="captcha-container" style="text-align: center;">
+                    <div style="margin-bottom: 1.5rem; font-size: 1.5rem;">Proof Points: ${points}</div>
+                    <div style="margin-bottom: 2rem; color: #666;">Status: Eligible to Create</div>
+                    <button class="submit-btn" id="continue-btn">Continue</button>
+                </div>
+            `;
+            
+            document.getElementById('continue-btn').addEventListener('click', () => {
+                creationPanel.style.display = 'block';
+                verificationContainer.style.display = 'none';
+                
+                // Set up creation panel
+                document.getElementById('upload-area').addEventListener('click', function() {
+                    this.innerHTML = '<i class="fas fa-check" style="font-size: 2rem; margin-bottom: 0.5rem;"></i><br>Image upload simulated<br><small>No actual upload will occur</small>';
+                    this.style.background = 'rgba(240, 240, 240, 0.7)';
+                });
+                
+                document.getElementById('create-captcha-btn').addEventListener('click', function() {
+                    creationConfirmation.style.opacity = '1';
+                    setTimeout(() => {
+                        creationConfirmation.style.opacity = '0';
+                    }, 3000);
+                });
+            });
+        }
+        
+        // Update UI elements
+        function updateUI() {
+            pointsCounter.textContent = points;
+            levelIndicator.textContent = currentLevel;
+        }
+        
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', initVerification);
+    </script>
+</body>
+</html>
